@@ -91,5 +91,17 @@ push_config(){
   git push origin $branch
 }
 
+push_common(){
+  # shared macros (klipper-common): commit local edits made in Fluidd and publish them
+  if [ -d $config_folder/common/.git ]; then
+    cd $config_folder/common
+    git pull origin main --no-rebase
+    git add .
+    git diff --cached --quiet || git commit -m "From $(hostname) $(date +"%Y-%m-%d %T")"
+    git push origin main
+  fi
+}
+
 grab_version
 push_config
+push_common
