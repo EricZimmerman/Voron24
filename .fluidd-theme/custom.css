@@ -1,0 +1,4 @@
+/* Taller console card on the Fluidd dashboard (stock: 300px). Loaded by Fluidd from .fluidd-theme/custom.css. */
+.console-scroller:not(.console-scroller-fullscreen) {
+  height: 60vh !important;
+}
